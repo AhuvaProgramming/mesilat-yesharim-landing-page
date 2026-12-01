@@ -879,6 +879,7 @@
         <div class="rv" id="rv" tabindex="0" role="region" aria-label="Guest reviews">
           <figure class="rcard" dir="rtl">
             <div class="stars" role="img" aria-label="5 / 5">★★★★★</div>
+            <!-- prettier-ignore -->
             <blockquote lang="he">מקום מעולה! מאוד נקי, שקט, היה מענה תמידי מהבעלים</blockquote>
             <figcaption>
               <b>Veronica</b>
@@ -893,6 +894,7 @@
           </figure>
           <figure class="rcard clamp" dir="rtl">
             <div class="stars" role="img" aria-label="5 / 5">★★★★★</div>
+            <!-- prettier-ignore -->
             <blockquote lang="he">אנחנו קבוצה של 4 חברים
 שהייה נהדרת בדירה מקסימה, נקייה ומזמינה, עם אווירה נעימה ומיקום פשוט מושלם.
 הדירה נמצאת במרחק של כ־5 דקות הליכה בלבד משוק מחנה יהודה, כך שאפשר ליהנות מכל מה שהאזור מציע, ובמקביל ליהנות ממקום שקט ונעים לחזור אליו.
@@ -927,6 +929,7 @@
           </figure>
           <figure class="rcard" dir="rtl">
             <div class="stars" role="img" aria-label="5 / 5">★★★★★</div>
+            <!-- prettier-ignore -->
             <blockquote lang="he">אחלה מקום אנשים טובים דירה נקיה ומסודרת בטוח שנחזור שוב</blockquote>
             <figcaption>
               <b>Eviatar</b>
@@ -945,6 +948,7 @@
           </figure>
           <figure class="rcard" dir="rtl">
             <div class="stars" role="img" aria-label="5 / 5">★★★★★</div>
+            <!-- prettier-ignore -->
             <blockquote lang="he">הדירה מאוד יפה וחדשה. נוחה מאוד ומאובזרת עם כל מה שצריך לחופשה. היתה חזרה לנו טלויזיה, מאחז יד באמבטיה. בעלת המקום מאוד לבבית, התענינה ושאלה לכל צורכינו. אנחנו מאוד ממליצים על הדירה.</blockquote>
             <figcaption>
               <b>Esther</b>
@@ -963,6 +967,7 @@
           </figure>
           <figure class="rcard clamp" dir="rtl">
             <div class="stars" role="img" aria-label="5 / 5">★★★★★</div>
+            <!-- prettier-ignore -->
             <blockquote lang="he">הדירה מדהימה. המיקום מצויין, מרחק הליכה מהכל, 3 דקות הליכה מרכבת קלה דוידקה, ההגעה הייתה פשוטה והמענה מצד בעלי הדירה היה מהיר. הדירה חדשה לחלוטין וניכר שמעוצבת אדריכלית- הכל היה מאוד נקי ונעים, ומסופק בכל מה שצריך לפרטים הקטנים ביותר: קפה, תה, חלב ומים מינרלים במקרר, סוכר, מיחם, מקרר חדש ומכונת כביסה ומייבש חדשים עם קפסולות לכביסה, מגהץ, מזגן מרכזי, ספות נוחות, שולחן בסלון, שמפו ומרכך, טישו, אפילו ערכות תפירה, ומברשות שיניים- רק לבוא ולהגיע. באנו לערב אחד אבל בהחלט נבוא שוב ונמליץ לחברים. בדירה יש 2 חדרי שינה - האחד עם מיטה זוגית רחבה, והשני עם ספה שנפתחת (בנוסף הייתה ספה נוחה בסלון). היינו 4 אנשים בוגרים והיה מקום לכולם. סופקו מגבות גוף ומגבות פנים רכות ונעימות, שמיכות פוך+קיץ ומצעים. לא היה חסר כלום. מומלץ מאוד!!</blockquote>
             <button type="button" class="more" aria-expanded="false">
               <span class="mo">
@@ -1408,6 +1413,71 @@
       </a>
       <a class="tel" href="tel:+972533201080" aria-label="Call">☎</a>
     </div>
+
+    <!-- Accessibility menu -->
+    <div class="a11y" id="a11y">
+      <button
+        type="button"
+        class="a11y-toggle"
+        id="a11y-toggle"
+        aria-expanded="false"
+        aria-controls="a11y-panel"
+        aria-label="נגישות / Accessibility"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="4" r="2" />
+          <path d="M4 8.5l8 1.5 8-1.5M12 10v5M12 15l-4 6M12 15l4 6" />
+        </svg>
+      </button>
+      <div class="a11y-panel" id="a11y-panel" role="group" aria-labelledby="a11y-title" hidden>
+        <div class="a11y-head">
+          <h2 id="a11y-title">
+            <span class="he">נגישות</span>
+            <span class="en">Accessibility</span>
+          </h2>
+          <button type="button" class="a11y-close" id="a11y-close" aria-label="סגירה / Close">×</button>
+        </div>
+        <div class="a11y-size" role="group" aria-label="גודל טקסט / Text size">
+          <button type="button" data-a11y-size="-1">
+            <span class="he">הקטנת טקסט</span>
+            <span class="en">Smaller text</span>
+            <b aria-hidden="true" dir="ltr">A−</b>
+          </button>
+          <button type="button" data-a11y-size="1">
+            <span class="he">הגדלת טקסט</span>
+            <span class="en">Larger text</span>
+            <b aria-hidden="true" dir="ltr">A+</b>
+          </button>
+        </div>
+        <div class="a11y-options">
+          <button type="button" data-a11y="contrast" aria-pressed="false">
+            <span class="he">ניגודיות גבוהה</span>
+            <span class="en">High contrast</span>
+          </button>
+          <button type="button" data-a11y="grayscale" aria-pressed="false">
+            <span class="he">גווני אפור</span>
+            <span class="en">Grayscale</span>
+          </button>
+          <button type="button" data-a11y="links" aria-pressed="false">
+            <span class="he">הדגשת קישורים</span>
+            <span class="en">Highlight links</span>
+          </button>
+          <button type="button" data-a11y="font" aria-pressed="false">
+            <span class="he">גופן קריא</span>
+            <span class="en">Readable font</span>
+          </button>
+          <button type="button" data-a11y="still" aria-pressed="false">
+            <span class="he">עצירת אנימציות</span>
+            <span class="en">Stop animations</span>
+          </button>
+        </div>
+        <button type="button" class="a11y-reset" id="a11y-reset">
+          <span class="he">איפוס הגדרות</span>
+          <span class="en">Reset settings</span>
+        </button>
+      </div>
+    </div>
+
     <div class="modal" id="modal" hidden>
       <div class="mbox" role="dialog" aria-modal="true" aria-label="Availability">
         <button type="button" class="x" id="mx" aria-label="Close">×</button>

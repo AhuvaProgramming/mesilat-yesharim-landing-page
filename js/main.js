@@ -8,6 +8,7 @@
  *    and a prefilled WhatsApp inquiry
  *  - Reviews carousel with "Read more" for long reviews
  *  - Slide-in mobile menu
+ *  - Accessibility menu (text size, contrast, grayscale, links, font, animations)
  *
  * When the script has run, <html> gets the class "ready". Until then the CSS
  * shows plain WhatsApp links instead of the JS-only controls.
@@ -49,7 +50,7 @@
   const isHebrew = () => currentLang() === "he";
 
   const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
+  const scrollBehavior = () => (prefersReducedMotion() || root.classList.contains("a11y-still") ? "auto" : "smooth");
 
   const formatDate = (date) => date.toLocaleDateString("en-GB");
   const formatNumber = (value) => value.toLocaleString("en-US");
@@ -546,12 +547,120 @@
   })();
 
   /* ------------------------------------------------------------------------
+     Accessibility menu
+     Settings are stored in localStorage and applied as classes on <html>:
+     a11y-size-1..3, a11y-contrast, a11y-grayscale, a11y-links, a11y-font, a11y-still
+     ------------------------------------------------------------------------ */
+
+  const accessibility = (function () {
+    const STORAGE_KEY = "a11y";
+    const MAX_TEXT_SIZE = 3;
+    const TOGGLES = ["contrast", "grayscale", "links", "font", "still"];
+
+    let settings = { size: 0 };
+
+    const panel = () => $("a11y-panel");
+    const toggleButton = () => $("a11y-toggle");
+    const isOpen = () => !panel().hidden;
+
+    function load() {
+      try {
+        settings = Object.assign({ size: 0 }, JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
+      } catch (error) {
+        // Ignore unreadable or unavailable storage – start with defaults.
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      } catch (error) {
+        // Settings still apply for this visit.
+      }
+    }
+
+    function apply() {
+      for (let level = 1; level <= MAX_TEXT_SIZE; level++) {
+        root.classList.toggle("a11y-size-" + level, settings.size === level);
+      }
+      TOGGLES.forEach((name) => {
+        root.classList.toggle("a11y-" + name, Boolean(settings[name]));
+        const button = panel().querySelector(`[data-a11y="${name}"]`);
+        button.setAttribute("aria-pressed", settings[name] ? "true" : "false");
+      });
+      panel().querySelector('[data-a11y-size="-1"]').disabled = settings.size === 0;
+      panel().querySelector('[data-a11y-size="1"]').disabled = settings.size === MAX_TEXT_SIZE;
+    }
+
+    function update(changes) {
+      settings = Object.assign(settings, changes);
+      apply();
+      save();
+    }
+
+    function setOpen(open) {
+      panel().hidden = !open;
+      toggleButton().setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) panel().querySelector("button:not([disabled])").focus();
+    }
+
+    function close() {
+      setOpen(false);
+      toggleButton().focus();
+    }
+
+    function init() {
+      load();
+      apply();
+
+      toggleButton().addEventListener("click", () => setOpen(!isOpen()));
+      $("a11y-close").addEventListener("click", close);
+
+      panel()
+        .querySelectorAll("[data-a11y-size]")
+        .forEach((button) => {
+          button.addEventListener("click", () => {
+            const size = settings.size + Number(button.dataset.a11ySize);
+            update({ size: Math.max(0, Math.min(MAX_TEXT_SIZE, size)) });
+          });
+        });
+
+      panel()
+        .querySelectorAll("[data-a11y]")
+        .forEach((button) => {
+          button.addEventListener("click", () => {
+            const name = button.dataset.a11y;
+            update({ [name]: !settings[name] });
+          });
+        });
+
+      $("a11y-reset").addEventListener("click", () => {
+        settings = { size: 0 };
+        apply();
+        save();
+      });
+
+      // Close when clicking anywhere outside the menu.
+      document.addEventListener("click", (event) => {
+        if (isOpen() && !event.target.closest("#a11y")) setOpen(false);
+      });
+    }
+
+    return { init, isOpen, close };
+  })();
+
+  /* ------------------------------------------------------------------------
      Escape key: closes the topmost open layer
      ------------------------------------------------------------------------ */
 
   function initEscapeKey() {
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
+
+      if (accessibility.isOpen()) {
+        accessibility.close();
+        return;
+      }
 
       if (lightbox.isOpen()) lightbox.close();
       else availability.close();
@@ -568,15 +677,22 @@
      ------------------------------------------------------------------------ */
 
   // Each feature starts independently, so one failure can't break the others.
-  [initLanguage, initLightbox, initGalleries, availability.init, initReviews, menu.init, initEscapeKey].forEach(
-    (init) => {
-      try {
-        init();
-      } catch (error) {
-        console.error(error);
-      }
-    },
-  );
+  [
+    initLanguage,
+    initLightbox,
+    initGalleries,
+    availability.init,
+    initReviews,
+    menu.init,
+    accessibility.init,
+    initEscapeKey,
+  ].forEach((init) => {
+    try {
+      init();
+    } catch (error) {
+      console.error(error);
+    }
+  });
 
   root.classList.add("ready");
 })();
