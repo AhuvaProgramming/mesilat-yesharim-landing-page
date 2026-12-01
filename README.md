@@ -1,6 +1,6 @@
 # Mesilat Yesharim 27 – Boutique Apartments Landing Page
 
-A bilingual (Hebrew / English) landing page for short-term rental apartments in a restored Jerusalem-stone building.
+A bilingual (Hebrew / English) landing page for short-term rental apartments in a restored Jerusalem-stone building. I built it for the real estate company I work with, which manages these apartments. It is live and brings in booking inquiries.
 
 **Live site:** https://ahuvaprogramming.github.io/mesilat-yesharim-landing-page/
 
