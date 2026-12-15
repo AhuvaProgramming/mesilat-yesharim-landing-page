@@ -1,0 +1,15 @@
+{
+  "name": "mesilat-yesharim-site-checks",
+  "private": true,
+  "description": "Pull request checks for the landing page. Not part of the website.",
+  "type": "module",
+  "scripts": {
+    "static": "node static-checks.mjs",
+    "html": "html-validate --config .htmlvalidate.json ../../index.html",
+    "smoke": "node smoke-test.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "10.17.1",
+    "playwright": "1.63.0"
+  }
+}
