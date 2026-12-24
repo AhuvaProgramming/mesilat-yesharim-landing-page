@@ -30,10 +30,10 @@
   // Nightly prices in ₪, indexed by each apartment's data-id.
   // Friday night is charged at the Shabbat rate, every other night at the weekday rate.
   const PRICES = [
-    { weekday: 1000, shabbat: 1200 }, // Stained Glass · two bedrooms
-    { weekday: 1000, shabbat: 1200 }, // Jerusalem Stone · two bedrooms
-    { weekday: 850, shabbat: 1000 }, // Stained Glass · one bedroom
-    { weekday: 850, shabbat: 1000 }, // Jerusalem Stone · one bedroom
+    { weekday: 1000, shabbat: 1200 }, // Apartment 3 · two bedrooms
+    { weekday: 1000, shabbat: 1200 }, // Apartment 4 · two bedrooms
+    { weekday: 850, shabbat: 1000 }, // Apartment 5 · one bedroom
+    { weekday: 850, shabbat: 1000 }, // Apartment 6 · one bedroom
   ];
 
   const FRIDAY = 5;
