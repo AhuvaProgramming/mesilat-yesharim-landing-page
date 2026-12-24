@@ -360,18 +360,20 @@
       video.playsInline = true;
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
-      video.preload = "metadata";
-      // Only show the video section once the file has actually loaded.
-      video.addEventListener("loadedmetadata", () => {
-        videoBox.hidden = false;
-      });
+      // Start downloading as soon as the modal opens, so Play responds quickly.
+      video.preload = "auto";
+      // The first frame, saved next to the video as a small .jpg, shows at once.
+      video.poster = src.replace(/\.mp4$/, ".jpg");
+      // The video's proportions, so the layout doesn't jump while it loads.
+      video.width = 1280;
+      video.height = 720;
       video.addEventListener("error", () => {
         videoBox.hidden = true;
         slot.innerHTML = "";
       });
-      // "#t=0.1" makes iOS show the first frame instead of a black box.
-      video.src = src + (src.includes("#") ? "" : "#t=0.1");
+      video.src = src;
       slot.appendChild(video);
+      videoBox.hidden = false;
       video.load();
     }
 
