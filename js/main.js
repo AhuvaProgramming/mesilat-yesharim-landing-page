@@ -187,7 +187,8 @@
     const apartmentCards = () => document.querySelectorAll(".apt");
 
     function apartmentName() {
-      return apartmentCards()[state.apartment].querySelector("h3 ." + currentLang()).textContent;
+      const name = apartmentCards()[state.apartment].querySelector("h3 ." + currentLang()).textContent;
+      return name.replace(/\u00a0/g, " "); // plain spaces for the WhatsApp message
     }
 
     /* ---- Rendering ---- */
@@ -287,7 +288,7 @@
           `<small>${breakdown.join(" + ")}</small>`;
 
         message = rtl
-          ? `שלום, אשמח לבדוק זמינות לדירת ${apartmentName()} בין ${formatDate(checkIn)} ל-${formatDate(checkOut)} (${quote.nights} ${nightsWord}, הערכת מחיר: ${total})`
+          ? `שלום, אשמח לבדוק זמינות ל${apartmentName()} בין ${formatDate(checkIn)} ל-${formatDate(checkOut)} (${quote.nights} ${nightsWord}, הערכת מחיר: ${total})`
           : `Hi, I’d like to check availability for ${apartmentName()} from ${formatDate(checkIn)} to ${formatDate(checkOut)} (${quote.nights} ${nightsWord}, estimated ${total})`;
       } else {
         if (checkIn) {
@@ -299,7 +300,7 @@
         }
 
         message = rtl
-          ? `שלום, אשמח לקבל פרטים על דירת ${apartmentName()} במסילת ישרים 27`
+          ? `שלום, אשמח לקבל פרטים על ${apartmentName()} במסילת ישרים 27`
           : `Hi, I’m interested in ${apartmentName()} at Mesilat Yesharim 27`;
       }
 
