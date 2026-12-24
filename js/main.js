@@ -348,6 +348,45 @@
       refresh();
     }
 
+    /* ---- Apartment video ---- */
+
+    // Videos that started loading before their apartment was opened, by address.
+    const earlyVideos = new Map();
+
+    function createVideo(src, preload) {
+      const video = document.createElement("video");
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.preload = preload;
+      // The first frame, saved next to the video as a small .jpg, shows at once.
+      video.poster = src.replace(/\.mp4$/, ".jpg");
+      // The video's proportions, so the layout doesn't jump while it loads.
+      video.width = 1280;
+      video.height = 720;
+      video.src = src;
+      return video;
+    }
+
+    // Load the start of each video once its card is near the screen, so it is
+    // ready by the time the visitor opens the apartment.
+    function loadVideosEarly() {
+      if (!("IntersectionObserver" in window)) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            const src = entry.target.getAttribute("data-video");
+            if (src) earlyVideos.set(src, createVideo(src, "metadata"));
+          });
+        },
+        { rootMargin: "200px" },
+      );
+      apartmentCards().forEach((card) => observer.observe(card));
+    }
+
     function showVideo(src) {
       const videoBox = $("mvid");
       const slot = $("mvslot");
@@ -355,26 +394,39 @@
       slot.innerHTML = "";
       if (!src) return;
 
-      const video = document.createElement("video");
-      video.controls = true;
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("webkit-playsinline", "");
-      // Start downloading as soon as the modal opens, so Play responds quickly.
+      const early = earlyVideos.get(src);
+      earlyVideos.delete(src);
+      const video = early && !early.error ? early : createVideo(src, "auto");
       video.preload = "auto";
-      // The first frame, saved next to the video as a small .jpg, shows at once.
-      video.poster = src.replace(/\.mp4$/, ".jpg");
-      // The video's proportions, so the layout doesn't jump while it loads.
-      video.width = 1280;
-      video.height = 720;
       video.addEventListener("error", () => {
+        if (!slot.contains(video)) return;
         videoBox.hidden = true;
         slot.innerHTML = "";
       });
-      video.src = src;
-      slot.appendChild(video);
+
+      // Browsers draw a loading icon over their own controls, so show a plain
+      // play button first and add the controls once the video is playing.
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "vplay";
+      playButton.setAttribute("aria-label", isHebrew() ? "הפעלת הסרטון" : "Play video");
+      const showControls = () => {
+        if (!playButton.isConnected) return;
+        const hadFocus = document.activeElement === playButton;
+        video.controls = true;
+        playButton.remove();
+        if (hadFocus) video.focus();
+      };
+      const play = () => {
+        playButton.classList.add("starting");
+        video.addEventListener("playing", showControls, { once: true });
+        const started = video.play();
+        if (started) started.catch(showControls);
+      };
+      playButton.addEventListener("click", play);
+
+      slot.append(video, playButton);
       videoBox.hidden = false;
-      video.load();
     }
 
     function open(index, triggerButton) {
@@ -443,6 +495,8 @@
         if (event.target === modal()) close(); // click on the dark backdrop
       });
       modal().addEventListener("keydown", trapFocus);
+
+      loadVideosEarly();
     }
 
     return { init, refresh, close };

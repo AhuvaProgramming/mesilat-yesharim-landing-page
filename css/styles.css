@@ -1213,6 +1213,44 @@ footer a {
   border-radius: 4px;
 }
 
+#mvslot {
+  position: relative;
+}
+
+.vplay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.vplay::before {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 56px;
+  height: 56px;
+  background: #fffe;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #0004;
+}
+
+.vplay::after {
+  content: "";
+  position: absolute;
+  bottom: 31px;
+  left: 35px;
+  border-block: 11px solid transparent;
+  border-left: 18px solid var(--ink);
+}
+
+.vplay.starting {
+  opacity: 0.6;
+}
+
 .chead {
   display: flex;
   justify-content: space-between;
