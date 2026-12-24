@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript (ES6), with no frameworks and no build step. It i
 ├── js/
 │   └── main.js         # Language switch, galleries, calendar, reviews, menu
 ├── assets/images/      # Photos, grouped by apartment / gallery / building
-└── videos/             # Apartment tour videos (H.264 MP4)
+└── videos/             # Apartment tour videos (H.264 MP4), each with a first-frame .jpg
 ```
 
 ## Running locally
