@@ -1,0 +1,54 @@
+# Runs on every pull request into main, before anything is published.
+# It only checks the site; it never deploys. GitHub Pages still publishes main as before.
+name: Site checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: site-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .github/checks
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed to compare with main for the ?v= check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/checks/package-lock.json
+
+      - name: Install check tools
+        run: npm ci
+
+      - name: JavaScript syntax
+        run: node --check ../../js/main.js
+
+      - name: Files, Hebrew/English pairs, WhatsApp links, cache busting
+        run: npm run static
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
+      - name: HTML validity
+        run: npm run html
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke test
+        run: npm run smoke
